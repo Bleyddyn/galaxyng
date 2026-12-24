@@ -1,5 +1,10 @@
 # $Id$
 
+Rewrite: December 2026
+o By Bleyddyn
+  + Very early start on re-writing in c++ and splitting the project
+    into at least three different pieces: library, command line, and gui.
+
 Release 6.4.9: July 2005
 
 Release 6.4.8: January 2005
