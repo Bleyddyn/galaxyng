@@ -20,7 +20,7 @@ class Player;
 class Alliance
 {
 public:
-    Alliance();
+    Alliance( const std::string name="", std::shared_ptr<Player> p=nullptr);
 
 protected:
     std::string name;

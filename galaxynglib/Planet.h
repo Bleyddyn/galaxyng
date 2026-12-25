@@ -17,30 +17,47 @@ class ShipType;
  *   ProductTypes -- things a planet can produce.
  * SOURCE
  */
-typedef enum
+enum class ProductType
 {
-    PR_CAP,
-    PR_MAT,
-    PR_SHIP,
-    PR_DRIVE,
-    PR_WEAPONS,
-    PR_SHIELDS,
-    PR_CARGO
-} ProductType;
+    // PR_CAP,
+    // PR_MAT,
+    // PR_SHIP,
+    // PR_DRIVE,
+    // PR_WEAPONS,
+    // PR_SHIELDS,
+    // PR_CARGO
+    CAP,
+    MAT,
+    SHIP,
+    DRIVE,
+    WEAPONS,
+    SHIELDS,
+    CARGO
+};
+typedef ProductType PR;
 
 class Planet
 {
 public:
     Planet();
     Planet(const std::string &name, double x, double y, std::shared_ptr<Player> player,
-           double size, double res=10.0, double pop=0.0, double ind=0.0, ProductType prod=PR_DRIVE);
+           double size, double res=10.0, double pop=0.0, double ind=0.0, ProductType prod=PR::DRIVE);
+
+    std::string getName() const { return name; }
+    void setName( const std::string &newName ) { name = newName; } // Currently only used when randomizing planet names during game creation
 
     std::shared_ptr<Player> getOwner() const { return owner; }
     double getX() const { return x; }
     double getY() const { return y; }
     double getSize() const { return size; }
     double getResources() const { return resources; }
-    int getProducing() const { return producing; }
+    ProductType getProducing() const { return producing; }
+
+    double getCap() const { return cap; }
+    double getMat() const { return mat; }
+    double getCol() const { return col; }
+    double getPop() const { return pop; }
+    double getInd() const { return ind; }
 
     friend std::ostream& operator<<(std::ostream&, const GalaxyNG::Planet&);
 

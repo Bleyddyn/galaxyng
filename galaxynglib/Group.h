@@ -6,9 +6,12 @@
 
 namespace GalaxyNG
 {
+constexpr const double BATTLEMAGIC=3.107232506;
+
 class ShipType;
 class Planet;
 class FleetName;
+class Game;
 
 /****s* GameElements/group
  * NAME
@@ -48,6 +51,13 @@ class Group
 {
 public:
     Group();
+
+    void preCompute(std::shared_ptr<Game> game);
+    double groupDefense();
+    double groupAttack();
+    double shipmass();
+    std::shared_ptr<Planet> groupLocation( std::shared_ptr<Game> game );
+
 protected:
     std::string name;
     int             number;

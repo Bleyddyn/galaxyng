@@ -40,6 +40,8 @@ public:
     std::list<std::shared_ptr<Player>> getPlayers() const { return players; }
     std::list<std::shared_ptr<Planet>> getPlanets() const { return planets; }
 
+    double distance( std::shared_ptr<Planet> p1, std::shared_ptr<Planet> p2 );
+
 protected:
     std::string name;
     //server          serverOptions;
@@ -64,6 +66,9 @@ private:
                               std::shared_ptr<Player> aPlayer, double px, double py );
     void AddEmptyPlanets( int nplanets, double empty_dist, double x, double y, double low_range, double up_range );
     void AddStuffPlanets( int stuff_planets );
+    void RandomizePlanetNumbers();
+    void preComputeGroupData();
+    void raceStatus();
 };
 }
 #endif // GAME_H

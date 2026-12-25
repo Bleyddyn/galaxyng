@@ -12,6 +12,7 @@ class FleetName;
 class Alliance;
 class Group;
 class PlanetClaim;
+class Planet;
 
 /****s* GameElements/player
  * NAME
@@ -74,6 +75,11 @@ public:
     friend std::ostream& operator<<(std::ostream&, const GalaxyNG::Player&);
 
     std::string getName() const { return name; }
+    std::list<std::shared_ptr<Group>> getGroups() { return groups; }
+    void addAlliance( std::shared_ptr<Alliance> all ) { allies.push_back(all); }
+
+    void resetPlanetStats();
+    void addPlanetStats( std::shared_ptr<Planet> planet );
 
 protected:
     std::string name;

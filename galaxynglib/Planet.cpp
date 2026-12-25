@@ -24,14 +24,14 @@ std::string toString( GalaxyNG::ProductType prod )
 {
     switch(prod)
     {
-    case PR_CAP: return "Cap"; break;
-    case PR_MAT: return "Mat"; break;
-    case PR_SHIP: return "Ship"; break;
-    case PR_DRIVE: return "Drive"; break;
-    case PR_WEAPONS: return "Weapons"; break;
-    case PR_SHIELDS: return "Shields"; break;
-    case PR_CARGO: return "Cargo"; break;
-        break;
+    case PR::CAP: return "Cap"; break;
+    case PR::MAT: return "Mat"; break;
+    case PR::SHIP: return "Ship"; break;
+    case PR::DRIVE: return "Drive"; break;
+    case PR::WEAPONS: return "Weapons"; break;
+    case PR::SHIELDS: return "Shields"; break;
+    case PR::CARGO: return "Cargo"; break;
+    default: break;
     }
     return "InvalidProductType";
 }

@@ -3,7 +3,7 @@ CONFIG -= qt
 TEMPLATE = lib
 # TODO Figure out how to make both static and dynamic libraries
 #CONFIG += staticlib
-CONFIG += shared
+CONFIG += static_and_shared
 DEFINES += GALAXYNG_LIBRARY
 
 CONFIG += c++23

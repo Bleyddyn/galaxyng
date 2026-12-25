@@ -1,5 +1,7 @@
 #include "Game.h"
+#include "Group.h"
 
+#include <algorithm>
 #include <cassert>
 #include <random>
 #include <vector>
@@ -9,6 +11,7 @@ namespace fs = std::filesystem;
 #include "GameSpecification.h"
 #include "Player.h"
 #include "Planet.h"
+#include "Alliance.h"
 
 namespace GalaxyNG
 {
@@ -59,12 +62,47 @@ bool Game::createGame( const GameSpecification &gameSpec )
     }
     if( created_ok )
     {
-        // handle peace
-        // randomize planet numbers
-        // preComputeGroupData
-        // raceStatus
+        if( gameOptions.galactic_peace )
+        {
+            for( auto &player: players )
+            {
+                for( auto &player2: players )
+                {
+                    auto all = std::make_shared<Alliance>("", player2);
+                    player->addAlliance(all);
+                }
+            }
+        }
+        RandomizePlanetNumbers();
+        preComputeGroupData();
+        raceStatus();
     }
     return true;
+}
+
+double Game::distance(std::shared_ptr<Planet> p1, std::shared_ptr<Planet> p2)
+{
+    double dx, dy;
+    double x1, x2, y1, y2, s1, s2;
+
+    x1 = p1->getX();
+    x2 = p2->getX();
+    y1 = p1->getY();
+    y2 = p2->getY();
+
+    dx = fabs(x1 - x2);
+    dy = fabs(y1 - y2);
+
+    if( gameOptions.sphericalGalaxy )
+    {
+        s1 = galaxysize;
+        s2 = galaxysize / 2.0;
+
+        dx = (dx < s2) ? dx : s1 - dx;
+        dy = (dy < s2) ? dy : s1 - dy;
+    }
+
+    return sqrt(dx * dx + dy * dy);
 }
 
 bool Game::createCheckeredLayout(const GameSpecification &gameSpec)
@@ -460,7 +498,7 @@ void Game::AddEmptyPlanets( int nplanets, double empty_dist, double x, double y,
                 unique.insert( key );
                 double resources = round2( 0.3 + pow( 8.0, frand2(  ) ) );
                 std::shared_ptr<Planet> planet = std::make_shared<Planet>( std::to_string(planets.size()+1), new_x, new_y,
-                                                                          nullptr, planet_sizes[cur_planet_nr], resources, PR_CAP );
+                                                                          nullptr, planet_sizes[cur_planet_nr], resources, 0.0, 0.0, PR::CAP );
                 planets.push_back(planet);
                 tot_mass += ( planet->getSize() ) / ( 10.0 + 1.0 / planet->getResources() );
                 //        printPlanetStats( p );
@@ -522,7 +560,7 @@ Game::AddStuffPlanets( int stuff_planets )
                 double size = 2.0 + frand( 170.0 );
                 double resources = round2( pow( 2.0, frand2(  ) ) );
                 std::shared_ptr<Planet> planet = std::make_shared<Planet>( std::to_string(planets.size()+1), new_x, new_y,
-                                                                          nullptr, size, resources, PR_CAP );
+                                                                          nullptr, size, resources, 0.0, 0.0, PR::CAP );
                 break;
             }
             else
@@ -533,5 +571,64 @@ Game::AddStuffPlanets( int stuff_planets )
         }
     }
 }
+
+/****f* Create/RandomizePlanetNumbers
+ * NAME
+ *   RandomizePlanetNumbers -- shuffle planet names.
+ * FUNCTION
+ *   Randomly shuffle the planet names.
+ *   Generate a set of new random number/names each of which is in the range 0 to 10*number_of_planets.
+ *   Create a vector from the set then randomly shuffle the vector.
+ *   Then set each planet's name to a value from the vector.
+ *
+ *   The names are randomized to prevent players from guessing
+ *   which planets are the good planets and bad
+ *   planets around the races' core home planets.
+ * NOTES
+ *   I *THINK* this will be functionally equivalent to the c version, but
+ *   only time and testing will tell.
+ * SOURCE
+ */
+void Game::RandomizePlanetNumbers()
+{
+    int maxRandName = planets.size() * 10;
+
+    std::set<int> newNameSet;
+    while( newNameSet.size() < planets.size() )
+        newNameSet.insert( frand3(maxRandName) );
+    std::vector<int> newNames(newNameSet.begin(), newNameSet.end());
+    std::random_device rd;
+    std::mt19937 gen{rd()};
+    std::ranges::shuffle(newNames, gen);
+
+    auto nnIter = newNames.begin();
+    for( auto &planet: planets )
+        planet->setName( std::to_string(*nnIter++) );
+}
+
+void Game::preComputeGroupData()
+{
+    for( auto &player: players )
+    {
+        for( auto &group: player->getGroups() )
+        {
+            group->preCompute( std::shared_ptr<Game>(this) );
+        }
+    }
+}
+
+void Game::raceStatus()
+{
+    for( auto &player: players )
+    {
+        player->resetPlanetStats();
+        for( auto &planet: planets )
+        {
+            if( planet->getOwner() == player )
+                player->addPlanetStats( planet );
+        }
+    }
+}
+
 
 }
