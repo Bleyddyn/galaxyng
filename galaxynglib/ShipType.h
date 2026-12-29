@@ -18,12 +18,16 @@ class ShipType
 public:
     ShipType();
 
+    std::string getName() const { return name; }
+    double getDrive() const { return drive; }
     double getShields() const { return shields; }
     double getWeapons() const { return weapons; }
     double getCargo() const { return cargo; }
 
     double mass() const; // doesn't include cargo
     double weaponMass() const;
+
+    bool saveGame(std::ostream &os);
 
 protected:
     std::string name;

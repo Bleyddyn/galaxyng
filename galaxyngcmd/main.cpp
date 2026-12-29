@@ -187,7 +187,7 @@ int main( int argc, char *argv[] )
 
         GalaxyNG::GameSpecification gameSpec;
         gameSpec.parseString(config_str);
-        std::cout << gameSpec << std::endl;
+        //std::cout << gameSpec << std::endl;
 
         if( !GalaxyNG::Game::createGameDirectories( gameSpec.getName() ) )
         {
@@ -196,8 +196,24 @@ int main( int argc, char *argv[] )
         }
 
         GalaxyNG::Game game( gameSpec.getName(), gameSpec.getGameOptions() );
-        game.createGame( gameSpec );
-        report(game);
+        if( game.createGame( gameSpec ) )
+        {
+            // struct fielddef fields;
+
+            // fields.destination = stdout;
+            // loadNGConfig( aGame ); // This is only for PBEM
+            game.checkIntegrity();
+            game.saveGame( std::cout );
+            // reportMap( aGame, aGame->players, &fields );
+            // printf( "Number of planets: %d\n",
+            //        numberOfElements( aGame->planets ) );
+
+            //report(game);
+        }
+        else
+        {
+            std::cout << "Couldn't create the game" << std::endl;
+        }
     }
 
     return 0;

@@ -1,5 +1,7 @@
 #include "ShipType.h"
 
+#include <iostream>
+
 namespace GalaxyNG
 {
 ShipType::ShipType() {}
@@ -20,4 +22,19 @@ double ShipType::weaponMass() const
     return res;
 
 }
+
+bool ShipType::saveGame(std::ostream &os)
+{
+    auto write = [&os](auto val) { os << val << std::endl; };
+
+    write( name );
+    write( drive );
+    write( attacks );
+    write( weapons );
+    write( shields );
+    write( cargo );
+
+    return true;
+}
+
 }

@@ -22,6 +22,11 @@ class FleetName
 public:
     FleetName();
 
+    std::string getName() const { return name; }
+    double getSpeed() const { return fleetspeed; }
+
+    bool saveGame(std::ostream &os);
+
 protected:
     std::string name;
     double fleetspeed;

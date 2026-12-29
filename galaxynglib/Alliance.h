@@ -22,9 +22,11 @@ class Alliance
 public:
     Alliance( const std::string name="", std::shared_ptr<Player> p=nullptr);
 
+    std::shared_ptr<Player> getWho() const { return who; }
+
 protected:
     std::string name;
-    std::list<std::shared_ptr<Player>> who;
+    std::shared_ptr<Player> who;
 };
 }
 #endif // ALLIANCE_H

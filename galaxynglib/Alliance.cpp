@@ -2,9 +2,7 @@
 
 namespace GalaxyNG
 {
-Alliance::Alliance(const std::string name, std::shared_ptr<Player> p) : name(name)
+Alliance::Alliance(const std::string name, std::shared_ptr<Player> p) : name(name), who(p)
 {
-    if( p )
-        who.push_back(p);
 }
 }

@@ -81,6 +81,11 @@ public:
     void resetPlanetStats();
     void addPlanetStats( std::shared_ptr<Planet> planet );
 
+    bool checkIntegrity() const;
+    bool saveGame(std::ostream &os);
+    bool saveAlliances(std::ostream &os);
+    bool saveGroups(std::ostream &os);
+
 protected:
     std::string name;
     std::string addr;

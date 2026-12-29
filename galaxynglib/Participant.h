@@ -22,6 +22,8 @@ class Participant
 public:
     Participant();
 
+    bool checkIntegrity() const;
+
 protected:
     std::string name;
     std::shared_ptr<Player> who;

@@ -30,12 +30,15 @@ public:
     static bool createGameDirectories( const std::string &gameName );
     constexpr static const double maxpop = 1000.0;
     constexpr static const int maxTries = 4000; // How many times to try finding a valid location for a new planet
+    static const std::string version;
 
 public:
     Game();
     Game( const std::string &name, const GameOpt &options );
 
     bool createGame( const GameSpecification &gameSpec );
+    bool checkIntegrity() const;
+    bool saveGame( std::ostream &os );
 
     std::list<std::shared_ptr<Player>> getPlayers() const { return players; }
     std::list<std::shared_ptr<Planet>> getPlanets() const { return planets; }

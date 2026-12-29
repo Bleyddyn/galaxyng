@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "Battle.h"
 #include "Group.h"
 
 #include <algorithm>
@@ -15,6 +16,8 @@ namespace fs = std::filesystem;
 
 namespace GalaxyNG
 {
+const std::string Game::version = "GalaxyNG release-7-0, December 2026.";
+
 bool Game::createGameDirectories( const std::string &gameName )
 {
     std::vector<std::string> subs{"data", "reports", "orders", "statistics", "forecasts"};
@@ -77,9 +80,88 @@ bool Game::createGame( const GameSpecification &gameSpec )
         preComputeGroupData();
         raceStatus();
     }
+    return created_ok;
+}
+
+bool Game::checkIntegrity() const
+{
+    bool check = true;
+    for( auto &player: players )
+    {
+        check = check && player->checkIntegrity();
+    }
+
+    for( auto &battle: battles )
+    {
+        check = check && battle->checkIntegrity();
+    }
+    return check;
+}
+
+// Convert os + write to a function template?
+// Or pass a function into all the saveGame methods? std::function<bool(const T&)> predicate
+bool Game::saveGame(std::ostream &os)
+{
+    auto write = [&os](auto val) { os << val << std::endl; };
+    write(version);
+    write(turn);
+    write(galaxysize);
+    if( !gameOptions.saveGame(os) )
+        return false;
+
+    write( "@Players" );
+    for( auto &player: players )
+        player->saveGame(os);
+    write( "@EPlayers" );
+
+    for( auto &player: players )
+    {
+        write( "@Allies" );
+        player->saveAlliances(os);
+        write( "@EAllies" );
+    }
+
+    write( "@Planets" );
+    for( auto &planet: planets )
+        planet->saveGame(os);
+    write( "@EPlanets" );
+
+    write( "@Routes" );
+    for( auto &planet: planets )
+    {
+        planet->saveRoutes(os);
+    }
+    write( "@ERoutes" );
+
+    for( auto &player: players )
+    {
+        write( "@PGroups" );
+        player->saveGroups(os);
+        write( "@EPGroups" );
+    }
+
+    // saveRanTab( turnFile ); // Save random number seed table
+
     return true;
 }
 
+/*
+    // Source - https://stackoverflow.com/a/20646320
+    // Posted by Brent Bradburn, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-27, License - CC BY-SA 3.0
+
+    std::istream& my::getline( std::istream& is, std::streamsize n, std::string& str, char delim )
+{
+    try
+    {
+        str.resize(n);
+        is.getline(&str[0],n,delim);
+        str.resize(is.gcount());
+        return is;
+    }
+    catch(...) { str.resize(0); throw; }
+}
+*/
 double Game::distance(std::shared_ptr<Planet> p1, std::shared_ptr<Planet> p2)
 {
     double dx, dy;

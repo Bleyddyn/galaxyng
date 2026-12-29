@@ -1,5 +1,9 @@
 #include "Player.h"
+#include "Alliance.h"
+#include "FleetName.h"
+#include "Group.h"
 #include "Planet.h"
+#include "ShipType.h"
 
 namespace GalaxyNG
 {
@@ -64,5 +68,70 @@ std::ostream& operator<<(std::ostream &os, const GalaxyNG::Player &player)
     return os;
 }
 
+bool Player::checkIntegrity() const
+{
+    // This fails to check that the group's fleetname is in the player's list of fleetnames
+    for( auto &group: groups )
+    {
+        if( !group->checkIntegrity() )
+            return false;
+    }
+    return true;
+}
 
+bool Player::saveGame(std::ostream &os)
+{
+    auto write = [&os](auto val) { os << val << std::endl; };
+
+    write( name );
+    write( addr );
+    write( pswd );
+    write( drive );
+    write( weapons );
+    write( shields );
+    write( cargo );
+    write( mx );
+    write( my );
+    write( msize );
+
+    write( realName );
+    write( team );
+    write( masslost );
+    write( massproduced );
+    write( lastorders );
+    write( flags );
+
+    write( "@ShipTypes" );
+    for( std::shared_ptr<ShipType> &aShipType : shiptypes )
+    {
+        aShipType->saveGame(os);
+    }
+    write( "@EShipTypes" );
+
+    write( "@Fleets" );
+    for( std::shared_ptr<FleetName> &aFleetName : fleetnames )
+    {
+        aFleetName->saveGame(os);
+    }
+    write( "@EFleets" );
+
+    return true;
+}
+
+bool Player::saveAlliances(std::ostream &os)
+{
+    auto write = [&os](auto val) { os << val << std::endl; };
+
+    for( auto &alliance: allies )
+        write( alliance->getWho()->getName() );
+    return true;
+}
+
+bool Player::saveGroups(std::ostream &os)
+{
+    for( auto &group: groups )
+        group->saveGame(os);
+
+    return true;
+}
 }

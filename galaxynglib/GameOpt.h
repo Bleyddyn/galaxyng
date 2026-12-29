@@ -10,9 +10,11 @@ class GameOpt
 public:
     GameOpt();
     void validateTechLevels();
+    bool saveGame(std::ostream &os);
 
     //protected:
     long gameOptions;
+    // TODO separate the game options into individual booleans
     bool nonGBombing;
     bool keepProduction;
     bool createCircle;
@@ -20,7 +22,7 @@ public:
     bool saveCopy;
     bool sphericalGalaxy;
 
-    int    galactic_peace;
+    bool galactic_peace;
     double initial_drive;
     double initial_weapons;
     double initial_shields;

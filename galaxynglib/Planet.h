@@ -36,6 +36,25 @@ enum class ProductType
 };
 typedef ProductType PR;
 
+/****d* GameElements/CargoTypes
+ * NAME
+ *   CargoTypes
+ * SOURCE
+ */
+enum class CargoType
+{
+    // CG_CAP,
+    // CG_MAT,
+    // CG_COL,
+    // CG_EMPTY,
+    CAP,
+    MAT,
+    COL,
+    EMPTY,
+    MAXCARGO
+};
+typedef CargoType CG;
+
 class Planet
 {
 public:
@@ -61,16 +80,19 @@ public:
 
     friend std::ostream& operator<<(std::ostream&, const GalaxyNG::Planet&);
 
+    bool saveGame(std::ostream &os);
+    bool saveRoutes(std::ostream &os);
+
 protected:
     std::string name;
-    std::shared_ptr<Player> owner; // TODO: smart pointer
+    std::shared_ptr<Player> owner;
     double          x, y;
     double          size;
     double          resources;
     double          pop;
     double          ind;
     ProductType     producing;
-    std::list<std::shared_ptr<ShipType>> producingshiptype;
+    std::shared_ptr<ShipType> producingshiptype;
     double          cap;
     double          mat;
     double          col;

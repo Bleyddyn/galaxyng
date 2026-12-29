@@ -7,6 +7,7 @@
 namespace GalaxyNG
 {
 constexpr const double BATTLEMAGIC=3.107232506;
+constexpr const double DRIVEMAGIC=20.0;
 
 class ShipType;
 class Planet;
@@ -53,10 +54,16 @@ public:
     Group();
 
     void preCompute(std::shared_ptr<Game> game);
-    double groupDefense();
-    double groupAttack();
-    double shipmass();
-    std::shared_ptr<Planet> groupLocation( std::shared_ptr<Game> game );
+    double groupDefense() const;
+    double groupAttack() const;
+    double shipmass() const;
+    std::shared_ptr<Planet> groupLocation( std::shared_ptr<Game> game ) const;
+
+    bool checkIntegrity() const;
+
+    double speed() const;
+
+    bool saveGame(std::ostream &os);
 
 protected:
     std::string name;

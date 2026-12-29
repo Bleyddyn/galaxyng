@@ -62,6 +62,9 @@ class Battle
 {
 public:
     Battle();
+
+    bool checkIntegrity() const;
+
 protected:
     std::string name;
     std::shared_ptr<Planet> where;

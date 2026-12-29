@@ -22,6 +22,22 @@ void GameOpt::validateTechLevels()
     // Maximums?
 }
 
+bool GameOpt::saveGame(std::ostream &os)
+{
+    auto write = [&os](auto val) { os << val << std::endl; };
+
+    write( "@GameOptions" );
+    write( gameOptions );
+    write( galactic_peace );
+    write( initial_drive );
+    write( initial_weapons );
+    write( initial_shields );
+    write( initial_cargo );
+    write( "@EGameOptions" );
+
+    return true;
+}
+
 std::ostream& operator<<(std::ostream &os, const GalaxyNG::GameOpt &opt)
 {
     // TODO: Output comments (see cmd_template.c)
